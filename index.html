@@ -189,13 +189,12 @@
   .theme-toggle .knob svg{
     width:12px;
     height:12px;
-    display:block;
   }
   html[data-theme="dark"] .theme-toggle .knob{ transform:translateX(20px); }
-  .ic-sun{ color:var(--accent); }
-  .ic-moon{ color:#2a1e12; display:none; }
-  html[data-theme="dark"] .ic-sun{ display:none; }
-  html[data-theme="dark"] .ic-moon{ display:block; }
+  .theme-toggle .knob .ic-sun{ color:var(--accent); display:block; }
+  .theme-toggle .knob .ic-moon{ color:#2a1e12; display:none; }
+  html[data-theme="dark"] .theme-toggle .knob .ic-sun{ display:none; }
+  html[data-theme="dark"] .theme-toggle .knob .ic-moon{ display:block; }
 
   /* ===== 进度 ===== */
   .progress{

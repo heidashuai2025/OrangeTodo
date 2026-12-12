@@ -1,0 +1,16 @@
+# 构建缓存与工具链
+android/.toolchain/
+android/build/
+
+# 由 index.html 自动同步生成的页面副本
+android/assets/
+
+# 签名密钥，切勿提交
+*.jks
+*.keystore
+*.idsig
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
