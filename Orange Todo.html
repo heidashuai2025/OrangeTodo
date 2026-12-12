@@ -6,16 +6,18 @@
 <title>待办清单</title>
 <style>
   :root{
-    --bg:#f6f5f2;
+    --bg:#faf6f0;
     --card:#ffffff;
-    --ink:#1f2328;
-    --muted:#8b9099;
-    --line:#e8e6e1;
-    --accent:#2f6f5e;
-    --accent-soft:#e3efeb;
+    --ink:#26211c;
+    --muted:#94908a;
+    --line:#eee7dd;
+    --accent:#e2792a;
+    --accent-deep:#c1621a;
+    --accent-soft:#fdeada;
+    --orange:#f7a04a;
     --danger:#c0564f;
     --radius:16px;
-    --shadow:0 1px 2px rgba(31,35,40,.04), 0 8px 24px rgba(31,35,40,.05);
+    --shadow:0 1px 2px rgba(60,40,20,.04), 0 8px 24px rgba(80,50,20,.06);
   }
 
   *{ box-sizing:border-box; }
@@ -30,9 +32,29 @@
     font-size:15px;
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
 
+  /* ===== 背景橙子装饰 ===== */
+  .deco{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .deco svg{
+    position:absolute;
+    display:block;
+  }
+  .deco-1{ top:-46px; right:-40px; width:230px; height:230px; opacity:.10; transform:rotate(-12deg); }
+  .deco-2{ bottom:-70px; left:-64px; width:280px; height:280px; opacity:.09; transform:rotate(18deg); }
+  .deco-3{ top:44%; left:-34px; width:96px; height:96px; opacity:.08; transform:rotate(-24deg); }
+  .deco-4{ top:26%; right:-26px; width:120px; height:120px; opacity:.07; transform:rotate(32deg); }
+
   .wrap{
+    position:relative;
+    z-index:1;
     max-width:620px;
     margin:0 auto;
     padding:48px 20px 80px;
@@ -43,7 +65,7 @@
     position:sticky;
     top:0;
     z-index:10;
-    background:rgba(246,245,242,.86);
+    background:rgba(250,246,240,.86);
     backdrop-filter:blur(12px);
     border-bottom:1px solid transparent;
     transition:border-color .2s;
@@ -55,20 +77,34 @@
     margin:0 auto;
     padding:22px 20px 16px;
     display:flex;
-    align-items:baseline;
+    align-items:center;
     justify-content:space-between;
     gap:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+  }
+  .brand svg{
+    flex:0 0 auto;
+    width:34px;
+    height:34px;
+    display:block;
   }
   h1{
     margin:0;
     font-size:26px;
     font-weight:650;
     letter-spacing:.5px;
+    color:var(--ink);
   }
   .date{
     color:var(--muted);
     font-size:13px;
     font-variant-numeric:tabular-nums;
+    text-align:right;
   }
 
   /* ===== 进度 ===== */
@@ -84,18 +120,32 @@
     gap:12px;
     margin-bottom:8px;
   }
-  .progress-row span{ font-size:13px; color:var(--muted); }
-  .progress-row strong{ color:var(--ink); font-weight:600; }
+  .progress-row .label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .progress-row .label svg{
+    width:15px;
+    height:15px;
+    flex:0 0 auto;
+  }
+  .progress-row strong{
+    color:var(--ink);
+    font-weight:600;
+  }
   .bar{
     height:6px;
-    background:#e9e7e2;
+    background:#efe6d9;
     border-radius:999px;
     overflow:hidden;
   }
   .bar-fill{
     height:100%;
     width:0;
-    background:linear-gradient(90deg,#4c9a86,#2f6f5e);
+    background:linear-gradient(90deg,#f9b96a,#e2792a);
     border-radius:999px;
     transition:width .35s cubic-bezier(.4,0,.2,1);
   }
@@ -119,7 +169,7 @@
     outline:none;
     transition:border-color .18s, box-shadow .18s;
   }
-  #newTask::placeholder{ color:#b3b8bf; }
+  #newTask::placeholder{ color:#b8b1a7; }
   #newTask:focus{
     border-color:var(--accent);
     box-shadow:0 0 0 4px var(--accent-soft);
@@ -134,14 +184,16 @@
     border:none;
     border-radius:var(--radius);
     cursor:pointer;
-    transition:background .18s, transform .1s;
+    transition:background .18s, transform .1s, box-shadow .18s;
+    box-shadow:0 4px 12px rgba(226,121,42,.22);
   }
-  #addBtn:hover{ background:#255a4c; }
+  #addBtn:hover{ background:var(--accent-deep); box-shadow:0 6px 16px rgba(226,121,42,.28); }
   #addBtn:active{ transform:scale(.97); }
 
   /* ===== 筛选 ===== */
   .filters{
     display:flex;
+    align-items:center;
     gap:6px;
     margin-bottom:14px;
   }
@@ -158,7 +210,7 @@
   }
   .chip:hover{ color:var(--ink); }
   .chip.on{
-    color:var(--accent);
+    color:var(--accent-deep);
     background:var(--accent-soft);
     font-weight:600;
   }
@@ -210,11 +262,12 @@
     flex:0 0 22px;
     width:22px;
     height:22px;
-    border:1.5px solid #cfd3d9;
+    border:1.5px solid #d8cec0;
     border-radius:50%;
     cursor:pointer;
     transition:border-color .18s, background .18s;
   }
+  .check:hover{ border-color:var(--orange); }
   .check::after{
     content:"";
     position:absolute;
@@ -247,7 +300,7 @@
   li.done .text{
     color:var(--muted);
     text-decoration:line-through;
-    text-decoration-color:#c4c8ce;
+    text-decoration-color:#cec5b8;
   }
   .text[contenteditable="true"]{
     outline:none;
@@ -261,7 +314,7 @@
     height:28px;
     display:grid;
     place-items:center;
-    color:#c4c8ce;
+    color:#d3cabd;
     background:transparent;
     border:none;
     border-radius:8px;
@@ -274,18 +327,17 @@
 
   /* ===== 空状态 ===== */
   .empty{
-    padding:56px 20px;
+    padding:48px 20px;
     text-align:center;
     color:var(--muted);
     font-size:14px;
   }
-  .empty .dot{
+  .empty svg{
     display:block;
-    width:34px;
-    height:34px;
+    width:64px;
+    height:64px;
     margin:0 auto 14px;
-    border:1.5px dashed #cfd3d9;
-    border-radius:50%;
+    opacity:.75;
   }
   .hidden{ display:none; }
 
@@ -293,7 +345,16 @@
     margin-top:26px;
     text-align:center;
     font-size:12px;
-    color:#b3b8bf;
+    color:#bdb5a8;
+  }
+  footer .dot{
+    display:inline-block;
+    width:3px;
+    height:3px;
+    margin:0 8px 2px;
+    border-radius:50%;
+    background:var(--orange);
+    opacity:.6;
   }
 
   @media (max-width:520px){
@@ -302,14 +363,102 @@
     .head-inner{ padding:18px 16px 12px; }
     .progress{ padding:0 16px; }
     .del{ opacity:.55; }
+    .deco-1{ width:170px; height:170px; }
+    .deco-2{ width:200px; height:200px; }
   }
 </style>
 </head>
 <body>
 
+<!-- ===== SVG 素材：整果 / 切面 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="orangeGrad" cx="34%" cy="26%" r="80%">
+      <stop offset="0" stop-color="#ffd08b"/>
+      <stop offset="42%" stop-color="#f7a04a"/>
+      <stop offset="100%" stop-color="#d96c12"/>
+    </radialGradient>
+    <!-- 整只橙子 -->
+    <symbol id="ic-orange" viewBox="0 0 64 64">
+      <path d="M33 11.5c2.2-5.8 8.2-8 13.6-6.8.4 5.6-4.6 9.6-10 9.6" fill="#6ea35c"/>
+      <path d="M32.4 11.6c-.6-3-2.2-5-4.4-6.2" stroke="#4f7d43" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <circle cx="32" cy="37" r="22" fill="url(#orangeGrad)"/>
+      <ellipse cx="23.5" cy="28" rx="7.4" ry="4.6" fill="#fff" opacity=".32" transform="rotate(-28 23.5 28)"/>
+      <circle cx="32" cy="37" r="22" fill="none" stroke="#c25e0e" stroke-width=".8" opacity=".28"/>
+    </symbol>
+
+    <!-- 橙子切面 -->
+    <symbol id="ic-slice" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25" fill="#eda04f"/>
+      <circle cx="32" cy="32" r="21" fill="#fff4e4"/>
+      <g fill="#f9a341" stroke="#fff6e9" stroke-width="1.6">
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(45 32 32)"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(90 32 32)"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(135 32 32)"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(180 32 32)"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(225 32 32)"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(270 32 32)"/>
+        <path d="M32 32 L32 13.5 A18.5 18.5 0 0 1 45.08 18.92 Z" transform="rotate(315 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="3" fill="#fff4e4"/>
+    </symbol>
+
+    <!-- 一大一小两只切开的橙子 -->
+    <symbol id="ic-orange-pair" viewBox="0 0 64 64">
+      <!-- 地面投影 -->
+      <ellipse cx="33" cy="60.5" rx="26" ry="3" fill="#e2792a" opacity=".14"/>
+
+      <!-- 小的半只（靠后） -->
+      <circle cx="47" cy="48.5" r="12.3" fill="#c8631b"/>
+      <circle cx="47" cy="46" r="11.5" fill="#ee8b28"/>
+      <circle cx="47" cy="46" r="8.9" fill="#fff4e4"/>
+      <g fill="#f9a341" stroke="#fff6e9" stroke-width="1.1">
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(45 47 46)"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(90 47 46)"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(135 47 46)"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(180 47 46)"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(225 47 46)"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(270 47 46)"/>
+        <path d="M47 46 L47 38.1 A7.9 7.9 0 0 1 52.59 40.41 Z" transform="rotate(315 47 46)"/>
+      </g>
+      <circle cx="47" cy="46" r="1.7" fill="#fff4e4"/>
+
+      <!-- 大的半只（在前） -->
+      <circle cx="23" cy="26.5" r="19.8" fill="#c8631b"/>
+      <circle cx="23" cy="24" r="19" fill="#ee8b28"/>
+      <circle cx="23" cy="24" r="15.4" fill="#fff4e4"/>
+      <g fill="#f9a341" stroke="#fff6e9" stroke-width="1.5">
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(45 23 24)"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(90 23 24)"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(135 23 24)"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(180 23 24)"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(225 23 24)"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(270 23 24)"/>
+        <path d="M23 24 L23 8.6 A15.4 15.4 0 0 1 33.89 13.11 Z" transform="rotate(315 23 24)"/>
+      </g>
+      <circle cx="23" cy="24" r="2.6" fill="#fff4e4"/>
+      <path d="M10.6 31.6 A19 19 0 0 0 30.6 42.9" fill="none" stroke="#b85a12" stroke-width="1.2" opacity=".25" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== 背景装饰 ===== -->
+<div class="deco" aria-hidden="true">
+  <svg class="deco-1" viewBox="0 0 64 64"><use href="#ic-orange"></use></svg>
+  <svg class="deco-2" viewBox="0 0 64 64"><use href="#ic-slice"></use></svg>
+  <svg class="deco-3" viewBox="0 0 64 64"><use href="#ic-orange"></use></svg>
+  <svg class="deco-4" viewBox="0 0 64 64"><use href="#ic-slice"></use></svg>
+</div>
+
 <header id="header">
   <div class="head-inner">
-    <h1>待办清单</h1>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-orange-pair"></use></svg>
+      <h1>待办清单</h1>
+    </div>
     <span class="date" id="today"></span>
   </div>
 </header>
@@ -318,7 +467,10 @@
 
   <section class="progress">
     <div class="progress-row">
-      <span id="progressText">今日进度 0%</span>
+      <span class="label">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-slice"></use></svg>
+        <span id="progressText">完成进度 0%</span>
+      </span>
       <strong id="progressCount">0 / 0</strong>
     </div>
     <div class="bar"><div class="bar-fill" id="barFill"></div></div>
@@ -340,11 +492,13 @@
   <ul id="list"></ul>
 
   <div class="empty hidden" id="empty">
-    <span class="dot"></span>
-    <span id="emptyText">暂无待办，先添加一件吧</span>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-slice"></use></svg>
+    <span id="emptyText">还没有待办，先记一件吧</span>
   </div>
 
-  <footer>数据保存在本机浏览器，不会上传</footer>
+  <footer>
+    <span>数据保存在本机浏览器</span><span class="dot"></span><span>不会上传</span>
+  </footer>
 </main>
 
 <script>
@@ -438,7 +592,7 @@
     // 空状态
     if(items.length === 0){
       emptyEl.classList.remove("hidden");
-      emptyTxt.textContent = state.items.length === 0 ? "暂无待办，先添加一件吧" : "这个筛选下没有事项";
+      emptyTxt.textContent = state.items.length === 0 ? "还没有待办，先记一件吧" : "这个筛选下没有事项";
     }else{
       emptyEl.classList.add("hidden");
     }
@@ -448,8 +602,12 @@
     var done  = state.items.filter(function(i){ return i.done; }).length;
     var pct   = total ? Math.round(done / total * 100) : 0;
     barFill.style.width = pct + "%";
-    progTxt.textContent = "完成进度 " + pct + "%";
     progCnt.textContent = done + " / " + total;
+    if(total > 0 && done === total){
+      progTxt.textContent = "全部完成，吃个橙子吧";
+    }else{
+      progTxt.textContent = "完成进度 " + pct + "%";
+    }
   }
 
   /* ---------- 操作 ---------- */
@@ -490,7 +648,6 @@
   function startEdit(item, el){
     el.contentEditable = "true";
     el.focus();
-    // 光标移到末尾
     var range = document.createRange();
     range.selectNodeContents(el);
     range.collapse(false);
